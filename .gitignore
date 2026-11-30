@@ -1,0 +1,28 @@
+# Python & CUDA
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+
+# Datasets & Large Checkpoints
+/data/
+*.pt
+*.pth
+*.onnx
+*.engine
+*.tif
+*.tiff
+*.zip
+
+# Logs & Outputs
+runs/
+outputs/
+logs/
+*.log
+.DS_Store
+.vscode/
+.idea/

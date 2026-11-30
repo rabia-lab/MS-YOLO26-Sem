@@ -1,0 +1,111 @@
+# MS-YOLO26-Sem
+
+**Five-channel YOLO26 adaptation for multispectral UAV crop–weed semantic segmentation, with reproducible evaluation protocols and controlled spectral comparisons.**
+
+Accompanying code release for the manuscript:
+> *MS-YOLO26-Sem: Multispectral Semantic Segmentation for Crop–Weed Mapping in UAV Imagery* (MDPI *AI*, Manuscript ID `ai-4691487`).
+
+---
+
+## Key Features
+
+- **5-Channel Multispectral Stem Adaptation (`src/models/spectral_init.py`):** Extends pretrained 3-channel YOLO26s-Sem RGB stems to 5-channel `[R, G, B, RE, NIR]` inputs (`transfer_avg` and 9 alternative initialization modes).
+- **Standardized Architectures (`src/models/`):** Includes `YOLO26s-Sem` (RGB & MS5), `DeepLabV3+` (ResNet-50, OS=16, ASPP), and `SegFormer-B0` (`nvidia/mit-b0`) under a unified `AdamW` + `CE + Dice` protocol.
+- **Official WeedsGalore Split (`splits/official/`):** Exact `train` (104) / `val` (26) / `test` (26) non-overlapping partition (`0%` verified footprint overlap, `>= 2.58 m` minimum test-to-train separation).
+- **Reproducible Evaluation (`src/evaluation/metrics.py`):** Identical 3-class confusion-matrix evaluator reporting `Crop IoU`, `Weed IoU`, `Background IoU`, `Target mIoU` (mean of Crop and Weed IoU), and single-image inference latency.
+
+---
+
+## Data Conventions
+
+- **Input band order (5-channel):** `[R, G, B, RE, NIR]`
+- **Input band order (3-channel):** `[R, G, B]`
+- **Semantic labels:**
+  - `0` = Background
+  - `1` = Crop
+  - `2` = Weed
+- **Spatial resolution:** `600 × 600` native tiles, zero-padded to `608 × 608` (padding excluded during validation and test evaluation).
+
+---
+
+## Installation
+
+```bash
+conda env create -f environment.yml
+conda activate ms_yolo26
+```
+
+Or with `pip`:
+
+```bash
+pip install -r requirements.txt
+```
+
+---
+
+## Quick Start
+
+### 1. Verify Dataset Integrity
+
+```bash
+python scripts/verify_dataset.py --data-root /path/to/weedsgalore-dataset
+```
+
+### 2. Run Smoke Tests
+
+```bash
+python tests/test_smoke.py
+```
+
+### 3. Train & Evaluate MS-YOLO26-Sem (Official Split)
+
+```bash
+python scripts/train.py \
+  --arch yolo26s-sem \
+  --channels 5 \
+  --init-mode transfer_avg \
+  --pretrained-weights /path/to/yolo26s-sem.pt \
+  --data-root /path/to/weedsgalore-dataset \
+  --output-dir runs/official_ms5_sem_seed0 \
+  --seed 0
+
+python scripts/evaluate.py \
+  --checkpoint runs/official_ms5_sem_seed0/best.pt \
+  --arch yolo26s-sem \
+  --channels 5 \
+  --data-root /path/to/weedsgalore-dataset
+```
+
+### 4. Run Inference on a Tile
+
+```bash
+python scripts/infer.py \
+  --checkpoint runs/official_ms5_sem_seed0/best.pt \
+  --images-dir /path/to/weedsgalore-dataset/2023-05-25/images \
+  --scene-id 2023-05-25_0109 \
+  --channels 5 \
+  --output-mask outputs/2023-05-25_0109_pred.png
+```
+
+### 5. Reproduce the 5-Seed Official Benchmark
+
+```bash
+bash scripts/reproduce_official_benchmark.sh /path/to/weedsgalore-dataset /path/to/yolo26s-sem.pt
+```
+
+---
+
+## Official WeedsGalore Spatial Benchmark Results (`N = 5` Paired Seeds)
+
+| Configuration | Input | Params | Target mIoU (Mean ± SD) | Crop IoU | Weed IoU | E2E Latency (ms) |
+|---|---|---:|---:|---:|---:|---:|
+| `YOLO26s-Sem` | RGB (3-ch) | 6.50M | 0.6718 ± 0.0104 | 0.6719 ± 0.0101 | 0.6717 ± 0.0122 | **3.60** |
+| `YOLO26s-Sem` | MS5 (5-ch) | 6.50M | 0.6918 ± 0.0132 | 0.6895 ± 0.0188 | 0.6942 ± 0.0082 | **3.74** |
+| `SegFormer-B0` | MS5 (5-ch) | **3.72M** | 0.7088 ± 0.0054 | 0.6896 ± 0.0135 | 0.7280 ± 0.0038 | 5.25 |
+| `DeepLabV3+` | MS5 (5-ch) | 40.35M | **0.7546 ± 0.0041** | **0.7561 ± 0.0063** | **0.7531 ± 0.0029** | 8.29 |
+
+---
+
+## License
+
+This codebase is released under the [MIT License](LICENSE). The WeedsGalore dataset is governed by its own dataset license.

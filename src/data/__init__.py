@@ -1,0 +1,1 @@
+from .weedsgalore_dataset import BAND_ORDER_5CH, BAND_ORDER_3CH, SEMANTIC_CLASSES, WeedsGaloreSemanticDataset

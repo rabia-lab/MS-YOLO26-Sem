@@ -1,0 +1,54 @@
+benchmark: official_weedsgalore_spatial
+seeds: [0, 1, 2, 3, 4]
+imgsz: 608
+batch_size: 4
+accum_steps: 2
+effective_batch_size: 8
+max_epochs: 60
+patience: 15
+grad_clip_norm: 10.0
+
+models:
+  Official-RGB-Sem:
+    arch: yolo26s-sem
+    channels: 3
+    init_mode: rgb_pretrained
+    optimizer: AdamW
+    lr: 1.0e-3
+    weight_decay: 5.0e-4
+    scheduler: CosineAnnealingLR
+    loss: ce_dice
+    normalize_imagenet: false
+
+  Official-MS5-Sem:
+    arch: yolo26s-sem
+    channels: 5
+    init_mode: transfer_avg
+    optimizer: AdamW
+    lr: 1.0e-3
+    weight_decay: 5.0e-4
+    scheduler: CosineAnnealingLR
+    loss: ce_dice
+    normalize_imagenet: false
+
+  Official-MS5-DeepLab:
+    arch: deeplabv3plus
+    channels: 5
+    init_mode: transfer_avg
+    optimizer: AdamW
+    lr: 1.0e-3
+    weight_decay: 5.0e-4
+    scheduler: CosineAnnealingLR
+    loss: ce_dice
+    normalize_imagenet: true
+
+  Official-MS5-SegFormer:
+    arch: segformer-b0
+    channels: 5
+    init_mode: transfer_avg
+    optimizer: AdamW
+    lr: 6.0e-5
+    weight_decay: 1.0e-2
+    scheduler: PolynomialLR(power=0.9)
+    loss: ce_dice
+    normalize_imagenet: false

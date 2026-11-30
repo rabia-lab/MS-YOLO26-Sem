@@ -1,0 +1,17 @@
+dataset: WeedsGalore
+image_size: [600, 600]
+padded_size: [608, 608]
+band_order_5ch: [R, G, B, RE, NIR]
+band_order_3ch: [R, G, B]
+bit_depth_source: uint16_png_shifted_right_8_to_uint8_scaled_0_1
+semantic_labels:
+  0: Background
+  1: Crop
+  2: Weed
+imagenet_normalization_ms5:
+  mean: [0.485, 0.456, 0.406, 0.449, 0.449]
+  std: [0.229, 0.224, 0.225, 0.226, 0.226]
+official_split:
+  train: 104
+  val: 26
+  test: 26
