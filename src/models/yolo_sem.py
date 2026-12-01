@@ -16,8 +16,13 @@ def build_yolo26s_sem(
     pretrained_weights: Optional[Path] = None,
 ) -> SemanticSegmentationModel:
     """Constructs YOLO26s-Sem for 3-channel RGB or 5-channel [R, G, B, RE, NIR] input."""
+    if pretrained_weights is not None:
+        pretrained_weights = Path(pretrained_weights)
+        if not pretrained_weights.is_file():
+            raise FileNotFoundError(f"Pretrained checkpoint is not a file: {pretrained_weights}")
+
     model = SemanticSegmentationModel(cfg="yolo26s-sem.yaml", ch=channels, nc=num_classes, verbose=False)
-    if pretrained_weights is not None and Path(pretrained_weights).exists():
+    if pretrained_weights is not None:
         pretrained_model = YOLO(str(pretrained_weights)).model
         base_stem = pretrained_model.model[0].conv
         model.load(pretrained_model)

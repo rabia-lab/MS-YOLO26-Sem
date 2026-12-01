@@ -89,6 +89,19 @@ python scripts/infer.py \
 
 ### 5. Reproduce the 5-Seed Official Benchmark
 
+Pass the local `yolo26s-sem.pt` checkpoint explicitly. The benchmark stops if
+the file is missing, unreadable, or empty; it does not fall back to training
+from scratch. Use the same pretrained checkpoint as the study for both the
+RGB and five-band runs. Record the download source and SHA-256 so the file
+can be verified independently:
+
+```bash
+sha256sum /path/to/yolo26s-sem.pt
+```
+
+- **Study checkpoint:** Ultralytics `yolo26s-sem.pt` (Cityscapes-pretrained, 19 classes)
+- **Expected SHA-256:** `bc3e2152329831303de83e1af91d4b57d547e8794de8bb6edb1f2a622d1d5435`
+
 ```bash
 bash scripts/reproduce_official_benchmark.sh /path/to/weedsgalore-dataset /path/to/yolo26s-sem.pt
 ```

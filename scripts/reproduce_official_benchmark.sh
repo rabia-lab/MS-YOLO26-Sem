@@ -2,11 +2,16 @@
 set -euo pipefail
 
 # Reproduce the 5-seed Official WeedsGalore Spatial Benchmark
-# Usage: bash scripts/reproduce_official_benchmark.sh /path/to/weedsgalore-dataset [/path/to/yolo26s-sem.pt]
+# Usage: bash scripts/reproduce_official_benchmark.sh /path/to/weedsgalore-dataset /path/to/yolo26s-sem.pt
 
 DATA_ROOT="${1:?Provide path to weedsgalore-dataset}"
-PRETRAINED="${2:-yolo26s-sem.pt}"
+PRETRAINED="${2:?Provide the local path to the pretrained yolo26s-sem.pt checkpoint}"
 GPU="${GPU:-0}"
+
+if [[ ! -f "${PRETRAINED}" || ! -r "${PRETRAINED}" || ! -s "${PRETRAINED}" ]]; then
+  printf 'Error: pretrained checkpoint must be a readable, nonempty file: %s\n' "${PRETRAINED}" >&2
+  exit 2
+fi
 
 python scripts/verify_dataset.py --data-root "${DATA_ROOT}"
 
