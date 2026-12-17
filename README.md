@@ -138,18 +138,20 @@ bash scripts/reproduce_official_benchmark.sh /path/to/weedsgalore-dataset /path/
 #### Graphical Abstract
 ![Graphical Abstract](assets/Graphical_Abstract.png)
 
-#### Qualitative Results — WeedsGalore (Figure 5) & Independent Maize2024 Field (Figure 9)
-| WeedsGalore Qualitative Predictions (Figure 5) | Zero-Shot Maize2024 Qualitative Predictions (Figure 9) |
-|:---:|:---:|
-| ![Figure 5: WeedsGalore Qualitative](assets/Figure_5.png) | ![Figure 9: Maize2024 Qualitative](assets/Figure_9.png) |
+#### WeedsGalore Qualitative Predictions (Figure 5)
+![Figure 5: WeedsGalore Qualitative](assets/Figure_5.png)
 
-#### Key Quantitative Results (Main Figures 4, 8 & Supplementary Figure S14)
-| Accuracy–Efficiency Pareto Frontiers (Figure 4) | Official-Split Model Comparison (Figure 8) |
-|:---:|:---:|
-| ![Figure 4: Pareto Frontiers](assets/Figure_4.png) | ![Figure 8: Official Split Models](assets/Figure_8.png) |
+#### Zero-Shot Maize2024 Qualitative Predictions (Figure 9)
+![Figure 9: Maize2024 Qualitative](assets/Figure_9.png)
 
-#### External Maize2024 5-Seed Generalization (Supplementary Figure S14)
-![Supplementary Figure S14: Maize2024 5-Seed](assets/Figure_S14_Maize2024_5Seed.png)
+#### Accuracy–Efficiency Pareto Frontiers (Figure 4)
+![Figure 4: Pareto Frontiers](assets/Figure_4.png)
+
+#### Official-Split Model Comparison (Figure 8)
+![Figure 8: Official Split Models](assets/Figure_8.png)
+
+#### Temporal Date-Held-Out Generalization (Supplementary Figure S14)
+![Supplementary Figure S14: Temporal Generalization](assets/Figure_S14_Temporal_Generalization.png)
 
 ---
 
