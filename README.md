@@ -3,8 +3,8 @@
 **Five-channel YOLO26 adaptation for multispectral UAV crop–weed semantic segmentation, with reproducible evaluation protocols and controlled spectral comparisons.**
 
 Accompanying code release for the published article:
-> *MS-YOLO26-Sem: Multispectral Semantic Segmentation for Crop–Weed Mapping in UAV Imagery*, **MDPI *AI*** 2026, 7(12), 537.  
-> **DOI:** [https://doi.org/10.3390/ai7120537](https://doi.org/10.3390/ai7120537)
+> **Salem, M.A.; Rabia, A.H.** *MS-YOLO26-Sem: Multispectral Semantic Segmentation for Crop–Weed Mapping in UAV Imagery.* **MDPI *AI*** 2026, 7(12), 537.  
+> **Article:** [https://www.mdpi.com/2673-2688/7/12/537](https://www.mdpi.com/2673-2688/7/12/537) | **DOI:** [https://doi.org/10.3390/ai7120537](https://doi.org/10.3390/ai7120537)
 
 ---
 
@@ -13,6 +13,8 @@ Accompanying code release for the published article:
 - **5-Channel Multispectral Stem Adaptation (`src/models/spectral_init.py`):** Extends pretrained 3-channel YOLO26s-Sem RGB stems to 5-channel `[R, G, B, RE, NIR]` inputs (`transfer_avg` and 9 alternative initialization modes).
 - **Standardized Architectures (`src/models/`):** Includes `YOLO26s-Sem` (RGB & MS5), `DeepLabV3+` (ResNet-50, OS=16, ASPP), and `SegFormer-B0` (`nvidia/mit-b0`) under a unified `AdamW` + `CE + Dice` protocol.
 - **Official WeedsGalore Split (`splits/official/`):** Exact `train` (104) / `val` (26) / `test` (26) non-overlapping partition (`0%` verified footprint overlap, `>= 2.58 m` minimum test-to-train separation).
+- **Temporal Date-Held-Out Split (`splits/temporal/`):** `train` (96: May 25 & May 30) / `val` (48: June 6) / `test` (12: June 15).
+- **External Field Validation:** Zero-shot evaluation on **Maize2024** ([Zenodo 22275502](https://zenodo.org/records/22275502)).
 - **Reproducible Evaluation (`src/evaluation/metrics.py`):** Identical 3-class confusion-matrix evaluator reporting `Crop IoU`, `Weed IoU`, `Background IoU`, `Target mIoU` (mean of Crop and Weed IoU), and single-image inference latency.
 
 ---
@@ -125,15 +127,17 @@ bash scripts/reproduce_official_benchmark.sh /path/to/weedsgalore-dataset /path/
 If you use this codebase or benchmark protocol, please cite:
 
 ```bibtex
-@article{ms_yolo26_sem_2026,
-  title   = {MS-YOLO26-Sem: Multispectral Semantic Segmentation for Crop--Weed Mapping in UAV Imagery},
-  journal = {AI},
-  year    = {2026},
-  volume  = {7},
-  number  = {12},
-  pages   = {537},
-  doi     = {10.3390/ai7120537},
-  url     = {https://doi.org/10.3390/ai7120537}
+@Article{ai7120537,
+  AUTHOR         = {Salem, Mohamed Abdallah and Rabia, Ahmed Harb},
+  TITLE          = {MS-YOLO26-Sem: Multispectral Semantic Segmentation for Crop--Weed Mapping in UAV Imagery},
+  JOURNAL        = {AI},
+  VOLUME         = {7},
+  YEAR           = {2026},
+  NUMBER         = {12},
+  ARTICLE-NUMBER = {537},
+  URL            = {https://www.mdpi.com/2673-2688/7/12/537},
+  ISSN           = {2673-2688},
+  DOI            = {10.3390/ai7120537}
 }
 ```
 

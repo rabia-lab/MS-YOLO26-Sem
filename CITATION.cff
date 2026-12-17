@@ -3,22 +3,13 @@ title: "MS-YOLO26-Sem: Multispectral Semantic Segmentation for Crop-Weed Mapping
 message: "If you use this software or benchmark protocol, please cite the published article."
 type: software
 authors:
-  - name: "MS-YOLO26-Sem Authors"
+  - family-names: "Salem"
+    given-names: "Mohamed Abdallah"
+  - family-names: "Rabia"
+    given-names: "Ahmed Harb"
 repository-code: "https://github.com/rabia-lab/MS-YOLO26-Sem"
-url: "https://doi.org/10.3390/ai7120537"
+url: "https://www.mdpi.com/2673-2688/7/12/537"
 doi: "10.3390/ai7120537"
-preferred-citation:
-  type: article
-  title: "MS-YOLO26-Sem: Multispectral Semantic Segmentation for Crop-Weed Mapping in UAV Imagery"
-  authors:
-    - name: "MS-YOLO26-Sem Authors"
-  journal: "AI"
-  year: 2026
-  volume: 7
-  issue: 12
-  start: 537
-  doi: "10.3390/ai7120537"
-  url: "https://doi.org/10.3390/ai7120537"
 license: MIT
 keywords:
   - multispectral segmentation
@@ -26,3 +17,19 @@ keywords:
   - crop-weed mapping
   - UAV imagery
   - YOLO26
+preferred-citation:
+  type: article
+  title: "MS-YOLO26-Sem: Multispectral Semantic Segmentation for Crop-Weed Mapping in UAV Imagery"
+  authors:
+    - family-names: "Salem"
+      given-names: "Mohamed Abdallah"
+    - family-names: "Rabia"
+      given-names: "Ahmed Harb"
+  journal: "AI"
+  year: 2026
+  volume: 7
+  issue: 12
+  start: 537
+  issn: "2673-2688"
+  doi: "10.3390/ai7120537"
+  url: "https://www.mdpi.com/2673-2688/7/12/537"
