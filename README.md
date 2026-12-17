@@ -133,20 +133,29 @@ bash scripts/reproduce_official_benchmark.sh /path/to/weedsgalore-dataset /path/
 | `SegFormer-B0` | MS5 (5-ch) | **3.72M** | 0.7088 ± 0.0054 | 0.6896 ± 0.0135 | 0.7280 ± 0.0038 | 5.25 |
 | `DeepLabV3+` | MS5 (5-ch) | 40.35M | **0.7546 ± 0.0041** | **0.7561 ± 0.0063** | **0.7531 ± 0.0029** | 8.29 |
 
-### Key Figures & Qualitative Results
+### Key Figures & Qualitative Results (Published Version)
 
-#### Qualitative Predictions on Official Held-Out Test Scenes
-![Qualitative Predictions on Official Test Scenes](assets/fig6_qualitative_official_test.png)
+#### Graphical Abstract
+![Graphical Abstract](assets/Graphical_Abstract.png)
 
-#### Architecture Comparison & Accuracy–Efficiency Trade-Off
-| Architecture Comparison | Accuracy vs. Latency & Parameters |
+#### Qualitative Results — WeedsGalore (Figure 5) & Independent Maize2024 Field (Figure 9)
+| WeedsGalore Qualitative Predictions (Figure 5) | Zero-Shot Maize2024 Qualitative Predictions (Figure 9) |
 |:---:|:---:|
-| ![Architecture Comparison](assets/fig4_architecture_comparison.png) | ![Accuracy vs Cost](assets/fig5_accuracy_vs_cost.png) |
+| ![Figure 5: WeedsGalore Qualitative](assets/Figure_5.png) | ![Figure 9: Maize2024 Qualitative](assets/Figure_9.png) |
 
-#### Multispectral Gain (RGB vs. MS5) & Verified Official Split
-| RGB vs. MS5 Paired Comparison | Official Non-Overlapping Split (UTM 33N) |
+#### Methodology & Geographic Split (Figures 1–3)
+| Experimental Workflow (Figure 1) | Architecture Schematics (Figure 2) | Official UTM 33N Footprints (Figure 3) |
+|:---:|:---:|:---:|
+| ![Figure 1: Workflow](assets/Figure_1.png) | ![Figure 2: Architectures](assets/Figure_2.png) | ![Figure 3: Geographic Footprints](assets/Figure_3.png) |
+
+#### Quantitative Results & Diagnostics (Figures 4, 6–8)
+| Accuracy–Efficiency Pareto Frontiers (Figure 4) | Spectral Information Controls (Figure 6) |
 |:---:|:---:|
-| ![RGB vs MS5](assets/fig3_rgb_vs_ms5_official.png) | ![Official Geographic Split](assets/fig1_official_geographic_split.png) |
+| ![Figure 4: Pareto Frontiers](assets/Figure_4.png) | ![Figure 6: Spectral Controls](assets/Figure_6.png) |
+
+| June 15 NMS × `max_det` Factorial (Figure 7) | Official-Split Model Comparison (Figure 8) |
+|:---:|:---:|
+| ![Figure 7: NMS x max_det](assets/Figure_7.png) | ![Figure 8: Official Split Models](assets/Figure_8.png) |
 
 ---
 
