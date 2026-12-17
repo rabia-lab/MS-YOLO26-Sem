@@ -31,6 +31,19 @@ Accompanying code release for the published article:
 
 ---
 
+## Pretrained & Trained Checkpoints (Hugging Face)
+
+All base pretrained weights (`yolo26s-sem.pt`, `yolo26s-seg.pt`) and all **25 trained official-split checkpoints** (5 paired seeds across `Official-RGB-Sem`, `Official-MS5-Sem`, `Official-MS5-Instance`, `Official-MS5-SegFormer`, and `Official-MS5-DeepLab`) are hosted on Hugging Face:
+
+- **Hugging Face Archive:** [MS_YOLO26_Sem_Drive_Checkpoints_Package.zip](https://huggingface.co/MohamedAbdallah/MS-Yolo26-Sem/blob/main/MS_YOLO26_Sem_Drive_Checkpoints_Package.zip)
+
+```bash
+wget https://huggingface.co/MohamedAbdallah/MS-Yolo26-Sem/resolve/main/MS_YOLO26_Sem_Drive_Checkpoints_Package.zip
+unzip MS_YOLO26_Sem_Drive_Checkpoints_Package.zip
+```
+
+---
+
 ## Installation
 
 ```bash
@@ -119,6 +132,21 @@ bash scripts/reproduce_official_benchmark.sh /path/to/weedsgalore-dataset /path/
 | `YOLO26s-Sem` | MS5 (5-ch) | 6.50M | 0.6918 ± 0.0132 | 0.6895 ± 0.0188 | 0.6942 ± 0.0082 | **3.74** |
 | `SegFormer-B0` | MS5 (5-ch) | **3.72M** | 0.7088 ± 0.0054 | 0.6896 ± 0.0135 | 0.7280 ± 0.0038 | 5.25 |
 | `DeepLabV3+` | MS5 (5-ch) | 40.35M | **0.7546 ± 0.0041** | **0.7561 ± 0.0063** | **0.7531 ± 0.0029** | 8.29 |
+
+### Key Figures & Qualitative Results
+
+#### Qualitative Predictions on Official Held-Out Test Scenes
+![Qualitative Predictions on Official Test Scenes](assets/fig6_qualitative_official_test.png)
+
+#### Architecture Comparison & Accuracy–Efficiency Trade-Off
+| Architecture Comparison | Accuracy vs. Latency & Parameters |
+|:---:|:---:|
+| ![Architecture Comparison](assets/fig4_architecture_comparison.png) | ![Accuracy vs Cost](assets/fig5_accuracy_vs_cost.png) |
+
+#### Multispectral Gain (RGB vs. MS5) & Verified Official Split
+| RGB vs. MS5 Paired Comparison | Official Non-Overlapping Split (UTM 33N) |
+|:---:|:---:|
+| ![RGB vs MS5](assets/fig3_rgb_vs_ms5_official.png) | ![Official Geographic Split](assets/fig1_official_geographic_split.png) |
 
 ---
 
