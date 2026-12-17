@@ -1,10 +1,24 @@
 cff-version: 1.2.0
 title: "MS-YOLO26-Sem: Multispectral Semantic Segmentation for Crop-Weed Mapping in UAV Imagery"
-message: "If you use this software or benchmark protocol, please cite the accompanying manuscript."
+message: "If you use this software or benchmark protocol, please cite the published article."
 type: software
 authors:
   - name: "MS-YOLO26-Sem Authors"
 repository-code: "https://github.com/rabia-lab/MS-YOLO26-Sem"
+url: "https://doi.org/10.3390/ai7120537"
+doi: "10.3390/ai7120537"
+preferred-citation:
+  type: article
+  title: "MS-YOLO26-Sem: Multispectral Semantic Segmentation for Crop-Weed Mapping in UAV Imagery"
+  authors:
+    - name: "MS-YOLO26-Sem Authors"
+  journal: "AI"
+  year: 2026
+  volume: 7
+  issue: 12
+  start: 537
+  doi: "10.3390/ai7120537"
+  url: "https://doi.org/10.3390/ai7120537"
 license: MIT
 keywords:
   - multispectral segmentation

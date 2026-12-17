@@ -2,8 +2,9 @@
 
 **Five-channel YOLO26 adaptation for multispectral UAV crop–weed semantic segmentation, with reproducible evaluation protocols and controlled spectral comparisons.**
 
-Accompanying code release for the manuscript:
-> *MS-YOLO26-Sem: Multispectral Semantic Segmentation for Crop–Weed Mapping in UAV Imagery* (MDPI *AI*, Manuscript ID `ai-4691487`).
+Accompanying code release for the published article:
+> *MS-YOLO26-Sem: Multispectral Semantic Segmentation for Crop–Weed Mapping in UAV Imagery*, **MDPI *AI*** 2026, 7(12), 537.  
+> **DOI:** [https://doi.org/10.3390/ai7120537](https://doi.org/10.3390/ai7120537)
 
 ---
 
@@ -116,6 +117,25 @@ bash scripts/reproduce_official_benchmark.sh /path/to/weedsgalore-dataset /path/
 | `YOLO26s-Sem` | MS5 (5-ch) | 6.50M | 0.6918 ± 0.0132 | 0.6895 ± 0.0188 | 0.6942 ± 0.0082 | **3.74** |
 | `SegFormer-B0` | MS5 (5-ch) | **3.72M** | 0.7088 ± 0.0054 | 0.6896 ± 0.0135 | 0.7280 ± 0.0038 | 5.25 |
 | `DeepLabV3+` | MS5 (5-ch) | 40.35M | **0.7546 ± 0.0041** | **0.7561 ± 0.0063** | **0.7531 ± 0.0029** | 8.29 |
+
+---
+
+## Citation
+
+If you use this codebase or benchmark protocol, please cite:
+
+```bibtex
+@article{ms_yolo26_sem_2026,
+  title   = {MS-YOLO26-Sem: Multispectral Semantic Segmentation for Crop--Weed Mapping in UAV Imagery},
+  journal = {AI},
+  year    = {2026},
+  volume  = {7},
+  number  = {12},
+  pages   = {537},
+  doi     = {10.3390/ai7120537},
+  url     = {https://doi.org/10.3390/ai7120537}
+}
+```
 
 ---
 
