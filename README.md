@@ -73,6 +73,18 @@ python scripts/verify_dataset.py --data-root /path/to/weedsgalore-dataset
 python tests/test_smoke.py
 ```
 
+### 2b. Load Directly via PyTorch Hub
+
+```python
+import torch
+
+# Load 5-channel MS-YOLO26-Sem with trained Official WeedsGalore weights (downloads automatically from Hugging Face)
+model = torch.hub.load("rabia-lab/MS-YOLO26-Sem", "yolo26s_sem_ms5", pretrained=True, seed=0)
+model.eval()
+
+# Other available entrypoints: yolo26s_sem_rgb, deeplabv3plus_ms5, segformer_b0_ms5
+```
+
 ### 3. Train & Evaluate MS-YOLO26-Sem (Official Split)
 
 ```bash
